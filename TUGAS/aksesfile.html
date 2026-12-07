@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cek File Gambar Lokal</title>
+  <script>
+    const ALLOWED_EXTENSIONS = new Set(["gif", "jpg", "jpeg", "png", "tif", "tiff"]);
+
+    function showValidImageInfo(file) {
+      const info = `File "${file.name}" terdeteksi sebagai gambar dengan ukuran ${file.size} byte.`;
+      alert(info);
+    }
+
+    function showInvalidExtensionInfo(fileName) {
+      const warning = `File "${fileName}" tidak memiliki ekstensi gambar yang diizinkan.`;
+      alert(warning);
+    }
+
+    function onFileSelected(inputElement) {
+      const selectedFile = inputElement.files && inputElement.files[0];
+      if (!selectedFile) {
+        return;
+      }
+
+      const fileName = selectedFile.name;
+      const dotIndex = fileName.lastIndexOf(".");
+
+      if (dotIndex === -1 || dotIndex === fileName.length - 1) {
+        showInvalidExtensionInfo(fileName);
+        return;
+      }
+
+      const extension = fileName.slice(dotIndex + 1).toLowerCase();
+
+      if (ALLOWED_EXTENSIONS.has(extension)) {
+        showValidImageInfo(selectedFile);
+      } else {
+        showInvalidExtensionInfo(fileName);
+      }
+    }
+  </script>
+</head>
+<body>
+  <h1>Pemeriksa Ekstensi File Gambar</h1>
+  <input type="file" onchange="onFileSelected(this)" />
+</body>
+</html>
